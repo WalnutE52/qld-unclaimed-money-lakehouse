@@ -1,0 +1,91 @@
+# Sanitised representation of the Lakeflow Job "QLD_Unclaimed_Money_ETL".
+# Workspace-specific identifiers have been replaced with placeholders:
+#   - notebook paths → relative repo paths (import the notebooks first)
+#   - dashboard_id / warehouse_id → placeholders for the SQL warehouse refresh
+# No credentials, tokens, emails or personal paths are included; the job runs
+# as its owner (run_as_owner) with no embedded secrets — ingestion uses the
+# public government open-data API directly.
+
+name: QLD_Unclaimed_Money_ETL
+format: MULTI_TASK
+
+# One snapshot in flight at a time — protects snapshot-scoped writes
+max_concurrent_runs: 1
+queue:
+  enabled: true
+performance_target: PERFORMANCE_OPTIMIZED
+
+timeout_seconds: 0          # no job-level timeout (per-task defaults apply)
+
+schedule:
+  # Monthly: the 26th of each month at 12:31:18 (Australia/Brisbane),
+  # matching the government register's update cadence. Currently UNPAUSED;
+  # all recorded runs to date were manually triggered.
+  quartz_cron_expression: "18 31 12 26 * ?"
+  timezone_id: Australia/Brisbane
+  pause_status: UNPAUSED
+
+notifications:
+  email_notifications:
+    no_alert_for_skipped_runs: false   # no recipients configured yet
+  webhook_notifications: {}
+
+tasks:
+  - task_key: api_ingestion
+    run_if: ALL_SUCCESS
+    notebook_task:
+      notebook_path: notebooks/02_api_ingestion      # <your-workspace-path>
+      source: WORKSPACE
+    max_retries: 2
+    min_retry_interval_millis: 60000
+    retry_on_timeout: true
+    timeout_seconds: 0
+    disabled: false
+
+  - task_key: bronze_to_silver
+    run_if: ALL_SUCCESS
+    depends_on:
+      - task_key: api_ingestion
+    notebook_task:
+      notebook_path: notebooks/03_bronze_to_silver    # <your-workspace-path>
+      source: WORKSPACE
+      # Values arrive only from the upstream SUCCESS manifest
+      base_parameters:
+        snapshot_date: "{{tasks.api_ingestion.values.snapshot_date}}"
+        snapshot_file: "{{tasks.api_ingestion.values.snapshot_file}}"
+        manifest_path: "{{tasks.api_ingestion.values.manifest_path}}"
+    max_retries: 2
+    min_retry_interval_millis: 60000
+    retry_on_timeout: true
+    timeout_seconds: 0
+    disabled: false
+
+  - task_key: silver_to_gold
+    run_if: ALL_SUCCESS
+    depends_on:
+      - task_key: bronze_to_silver
+    notebook_task:
+      notebook_path: notebooks/04_silver_to_gold      # <your-workspace-path>
+      source: WORKSPACE
+      base_parameters:
+        snapshot_date: "{{tasks.bronze_to_silver.values.snapshot_date}}"
+    max_retries: 2
+    min_retry_interval_millis: 60000
+    retry_on_timeout: true
+    timeout_seconds: 0
+    disabled: false
+
+  - task_key: _dashboard_refresh
+    run_if: ALL_SUCCESS
+    depends_on:
+      - task_key: silver_to_gold
+    dashboard_task:
+      # Native Lakeflow Job dashboard-refresh task: re-renders the published
+      # AI/BI dashboard on a SQL warehouse after Gold completes.
+      dashboard_id: "<your-dashboard-id>"            # Queensland Unclaimed Money Analytical Report
+      warehouse_id: "<your-sql-warehouse-id>"
+      subscription:
+        attachment:
+          page_attachment: {}
+    timeout_seconds: 0
+    disabled: false

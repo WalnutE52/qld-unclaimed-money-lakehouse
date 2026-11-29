@@ -1,0 +1,56 @@
+resources:
+  jobs:
+    QLD_Unclaimed_Money_ETL:
+      name: QLD_Unclaimed_Money_ETL
+      schedule:
+        quartz_cron_expression: 18 31 12 26 * ?
+        timezone_id: Australia/Brisbane
+        pause_status: UNPAUSED
+      tasks:
+        - task_key: api_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/eason1252@gmail.com/QLD_Unclaimed_Monies/02_api_ingestion
+            source: WORKSPACE
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          disable_auto_optimization: false
+        - task_key: bronze_to_silver
+          depends_on:
+            - task_key: api_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/eason1252@gmail.com/QLD_Unclaimed_Monies/03_bronze_to_silver
+            base_parameters:
+              snapshot_date: "{{tasks.api_ingestion.values.snapshot_date}}"
+              snapshot_file: "{{tasks.api_ingestion.values.snapshot_file}}"
+              manifest_path: "{{tasks.api_ingestion.values.manifest_path}}"
+            source: WORKSPACE
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          disable_auto_optimization: false
+        - task_key: silver_to_gold
+          depends_on:
+            - task_key: bronze_to_silver
+          notebook_task:
+            notebook_path: /Workspace/Users/eason1252@gmail.com/QLD_Unclaimed_Monies/04_silver_to_gold
+            base_parameters:
+              snapshot_date: "{{tasks.bronze_to_silver.values.snapshot_date}}"
+            source: WORKSPACE
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          disable_auto_optimization: false
+        - task_key: _dashboard_refresh
+          depends_on:
+            - task_key: silver_to_gold
+          dashboard_task:
+            subscription:
+              attachment:
+                page_attachment: {}
+            warehouse_id: 313c798c28a853ca
+            dashboard_id: 01f1e9fb1e40151e8208392ebbb2b9d8
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/eason1252@gmail.com

@@ -1,0 +1,5337 @@
+{
+  "datasets": [
+    {
+      "name": "sector",
+      "displayName": "Sector Totals",
+      "config": {
+        "source": "SELECT sector, total_amount, client_count, record_count, distinct_sender_count, amount_percentage, client_percentage\nFROM qld_unclaimed_money.gold.summary_by_sector\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY total_amount DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "state",
+      "displayName": "State Totals",
+      "config": {
+        "source": "SELECT state, total_amount, client_count, record_count\nFROM qld_unclaimed_money.gold.summary_by_state\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY total_amount DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "amount_interval",
+      "displayName": "Amount Intervals",
+      "config": {
+        "source": "SELECT Interval_Index, Amount_Interval, client_count, record_count, total_amount\nFROM qld_unclaimed_money.gold.summary_by_amount_interval\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY Interval_Index",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "finyear",
+      "displayName": "Financial Years",
+      "config": {
+        "source": "SELECT financial_year, financial_year_sort, yearly_amount, yearly_client_count, cumulative_amount, record_count, qut_yearly_amount, qut_cumulative_amount\nFROM qld_unclaimed_money.gold.summary_by_financial_year\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY financial_year_sort",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "postcode_geo",
+      "displayName": "Postcode & SA2 Breakdown",
+      "config": {
+        "source": "SELECT Postcode, state, au_state, lga_name, sa2_name, sa2_population, population_reference_year, total_amount, client_count, record_count\nFROM qld_unclaimed_money.gold.summary_by_postcode\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY total_amount DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "exec_kpi",
+      "displayName": "Snapshot KPIs",
+      "config": {
+        "source": "SELECT snapshot_date, total_unclaimed_amount, record_count, client_count, distinct_client_account_count, average_amount, distinct_sender_count, unknown_postcode_record_count, unknown_postcode_client_count, unknown_postcode_sender_count, other_sender_count, unknown_postcode_amount, unknown_postcode_percentage, previous_snapshot_date, previous_total_amount, previous_client_count, amount_change, amount_change_percentage, client_count_change\nFROM qld_unclaimed_money.gold.summary_snapshot\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "snapshot_dates",
+      "displayName": "Snapshot Dates",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT DISTINCT snapshot_date\nFROM qld_unclaimed_money.gold.summary_snapshot\nORDER BY snapshot_date DESC",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sa2_top20",
+      "displayName": "QLD SA2 Top 20 Per Capita",
+      "config": {
+        "source": "SELECT sa2_name, state, total_unclaimed_amount, client_count, sa2_population, amount_per_capita, population_reference_year\nFROM qld_unclaimed_money.gold.summary_by_sa2\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\n  AND state = 'QLD'\n  AND population_available = true\n  AND sa2_population > 0\n  AND amount_per_capita IS NOT NULL\nORDER BY amount_per_capita DESC\nLIMIT 20",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "lga_agg",
+      "displayName": "LGA Financials",
+      "config": {
+        "source": "SELECT lga_code, lga_name, state, SUM(total_amount) AS total_amount, SUM(client_count) AS client_count, SUM(record_count) AS record_count\nFROM qld_unclaimed_money.gold.summary_by_postcode\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\n  AND lga_name IS NOT NULL\nGROUP BY lga_code, lga_name, state\nORDER BY total_amount DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "sender_unknown",
+      "displayName": "Unknown Postcode Senders",
+      "config": {
+        "source": "SELECT sender_name, sector, unknown_postcode_client_count, unknown_postcode_record_count, unknown_postcode_amount, unknown_postcode_percentage\nFROM qld_unclaimed_money.gold.summary_by_sender\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\n  AND unknown_postcode_record_count > 0\nORDER BY unknown_postcode_client_count DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "finyear_history",
+      "displayName": "Financial Year History",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT snapshot_date, financial_year, financial_year_sort, yearly_amount, yearly_client_count\nFROM qld_unclaimed_money.gold.summary_by_financial_year\nORDER BY snapshot_date, financial_year_sort",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sender_top30",
+      "displayName": "Top Other Senders",
+      "config": {
+        "source": "SELECT sender_name, sector, total_amount, client_count, record_count\nFROM qld_unclaimed_money.gold.summary_by_sender\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\n  AND sector = 'Others'\nORDER BY total_amount DESC\nLIMIT 30",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "sector_history",
+      "displayName": "Sector History",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT snapshot_date, sector, total_amount, client_count, record_count\nFROM qld_unclaimed_money.gold.summary_by_sector\nORDER BY snapshot_date, total_amount DESC",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "geo_quality",
+      "displayName": "Geography Quality",
+      "config": {
+        "source": "SELECT\n  SUM(CASE WHEN Postcode = 'Unknown' THEN record_count ELSE 0 END) AS unknown_postcode_records,\n  SUM(CASE WHEN Postcode <> 'Unknown' AND lga_name IS NULL THEN record_count ELSE 0 END) AS unmatched_lga_records,\n  SUM(CASE WHEN Postcode <> 'Unknown' AND sa2_name IS NULL THEN record_count ELSE 0 END) AS unmatched_sa2_records,\n  SUM(CASE WHEN Postcode <> 'Unknown' AND (sa2_population IS NULL OR sa2_population = 0) THEN record_count ELSE 0 END) AS no_population_records\nFROM qld_unclaimed_money.gold.summary_by_postcode\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "snapshot_history",
+      "displayName": "Snapshot History",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT snapshot_date, total_unclaimed_amount, client_count, record_count, previous_snapshot_date, previous_total_amount, previous_client_count, amount_change, amount_change_percentage, client_count_change\nFROM qld_unclaimed_money.gold.summary_snapshot\nORDER BY snapshot_date",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "receipt_months",
+      "displayName": "Receipt Months",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT DISTINCT month, month_name\nFROM qld_unclaimed_money.gold.dim_receipt_date\nORDER BY month",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sa2_monthly",
+      "displayName": "SA2 Monthly Per Capita",
+      "config": {
+        "source": "WITH snap AS (SELECT COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot)) AS sd),\n\nfy_dist AS (SELECT DISTINCT financial_year, financial_year_sort FROM qld_unclaimed_money.gold.dim_receipt_date),\n\nchosen_fy AS (SELECT d.financial_year AS fy, MAX(d.financial_year_sort) AS fy_sort FROM fy_dist d WHERE d.financial_year = COALESCE(`financial_year_param`, (SELECT MAX(e.financial_year) FROM fy_dist e WHERE make_date(e.financial_year_sort + 1, 6, 30) < (SELECT sd FROM snap))) GROUP BY d.financial_year),\n\nmonthly AS (SELECT g.sa2_name, MAX(g.sa2_population) AS sa2_population, rd.month, SUM(f.Amount) AS monthly_amount FROM qld_unclaimed_money.gold.fact_unclaimed_money f JOIN qld_unclaimed_money.gold.dim_receipt_date rd ON f.receipt_date = rd.date JOIN qld_unclaimed_money.gold.dim_geography g ON f.postcode_key = g.postcode AND f.geography_reference_version = g.geography_reference_version CROSS JOIN chosen_fy c WHERE f.snapshot_date = (SELECT sd FROM snap) AND rd.financial_year = c.fy AND g.state = 'QLD' AND g.sa2_name IS NOT NULL AND g.sa2_population > 0 GROUP BY g.sa2_name, rd.month),\n\nfy_totals AS (SELECT sa2_name, MAX(sa2_population) AS sa2_population, SUM(monthly_amount) AS fy_amount FROM monthly GROUP BY sa2_name),\n\nranked AS (SELECT sa2_name, sa2_population, fy_amount, RANK() OVER (ORDER BY fy_amount / sa2_population DESC) AS fy_rank FROM fy_totals),\n\ntop8 AS (SELECT sa2_name, sa2_population, fy_rank FROM ranked WHERE fy_rank <= 8),\n\nspine AS (SELECT s.i AS fy_month_index, CASE WHEN s.i <= 6 THEN s.i + 6 ELSE s.i - 6 END AS cal_month, c.fy, c.fy_sort, (SELECT sd FROM snap) AS sd FROM (SELECT explode(sequence(1, 12)) AS i) s CROSS JOIN chosen_fy c)\n\nSELECT t.sa2_name, sp.fy AS financial_year, sp.fy_month_index, sp.cal_month AS receipt_month, CASE sp.cal_month WHEN 7 THEN 'Jul' WHEN 8 THEN 'Aug' WHEN 9 THEN 'Sep' WHEN 10 THEN 'Oct' WHEN 11 THEN 'Nov' WHEN 12 THEN 'Dec' WHEN 1 THEN 'Jan' WHEN 2 THEN 'Feb' WHEN 3 THEN 'Mar' WHEN 4 THEN 'Apr' WHEN 5 THEN 'May' WHEN 6 THEN 'Jun' END AS fy_month_label, t.sa2_population, COALESCE(m.monthly_amount, 0) AS monthly_amount, COALESCE(m.monthly_amount, 0) / t.sa2_population AS amount_per_capita, t.fy_rank\nFROM top8 t CROSS JOIN spine sp LEFT JOIN monthly m ON m.sa2_name = t.sa2_name AND m.month = sp.cal_month\nWHERE make_date(CASE WHEN sp.cal_month >= 7 THEN sp.fy_sort ELSE sp.fy_sort + 1 END, sp.cal_month, 1) <= LEAST(sp.sd, make_date(sp.fy_sort + 1, 6, 30))\nORDER BY t.fy_rank, sp.fy_month_index",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          },
+          {
+            "name": "financial_year_param",
+            "dataType": "STRING",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "qut_interval",
+      "displayName": "QUT Amount Intervals",
+      "config": {
+        "source": "SELECT ai.Interval_Index, ai.Amount_Interval, COUNT(f.ClientId_ActNo) AS client_count, SUM(f.Amount) AS total_amount\nFROM qld_unclaimed_money.gold.fact_unclaimed_money f\nJOIN qld_unclaimed_money.gold.dim_sender s ON f.sender_key = s.sender_key\nJOIN qld_unclaimed_money.gold.dim_amount_interval ai ON f.amount_interval_key = ai.interval_index\nWHERE f.snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nAND UPPER(s.sender_name) = 'QUEENSLAND UNIVERSITY OF TECHNOLOGY'\nAND ai.Interval_Index > 0\nGROUP BY ai.Interval_Index, ai.Amount_Interval\nORDER BY ai.Interval_Index",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "qut_kpi",
+      "displayName": "QUT Snapshot KPIs",
+      "config": {
+        "source": "SELECT SUM(f.Amount) AS total_amount, COUNT(f.ClientId_ActNo) AS client_count, COUNT(*) AS record_count, COUNT(DISTINCT s.sender_name) AS distinct_sender_count\nFROM qld_unclaimed_money.gold.fact_unclaimed_money f\nJOIN qld_unclaimed_money.gold.dim_sender s ON f.sender_key = s.sender_key\nWHERE f.snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nAND UPPER(s.sender_name) = 'QUEENSLAND UNIVERSITY OF TECHNOLOGY'",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "qut_finyear",
+      "displayName": "QUT Financial Years",
+      "config": {
+        "source": "SELECT financial_year, financial_year_sort, qut_yearly_amount, qut_cumulative_amount\nFROM qld_unclaimed_money.gold.summary_by_financial_year\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nORDER BY financial_year_sort",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "state_fy",
+      "displayName": "State by Financial Year",
+      "config": {
+        "source": "SELECT g.state AS state, COUNT(f.ClientId_ActNo) AS client_count, SUM(f.Amount) AS total_amount\nFROM qld_unclaimed_money.gold.fact_unclaimed_money f\nJOIN qld_unclaimed_money.gold.dim_receipt_date rd ON f.receipt_date = rd.date\nJOIN qld_unclaimed_money.gold.dim_geography g ON f.postcode_key = g.postcode AND f.geography_reference_version = g.geography_reference_version\nWHERE f.snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nAND (`financial_year_param` IS NULL OR rd.financial_year = `financial_year_param`)\nGROUP BY g.state\nORDER BY total_amount DESC",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          },
+          {
+            "name": "financial_year_param",
+            "dataType": "STRING",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "interval_drill",
+      "displayName": "Interval Drilldown",
+      "config": {
+        "source": "SELECT ai.Interval_Index, ai.Amount_Interval, COUNT(f.ClientId_ActNo) AS client_count, SUM(f.Amount) AS total_amount\nFROM qld_unclaimed_money.gold.fact_unclaimed_money f\nJOIN qld_unclaimed_money.gold.dim_amount_interval ai ON f.amount_interval_key = ai.interval_index\nJOIN qld_unclaimed_money.gold.dim_receipt_date rd ON f.receipt_date = rd.date\nWHERE f.snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nAND (`financial_year_param` IS NULL OR rd.financial_year = `financial_year_param`)\nAND (`receipt_month_param` IS NULL OR rd.month_name = `receipt_month_param`)\nAND ai.Interval_Index > 0\nGROUP BY ai.Interval_Index, ai.Amount_Interval\nORDER BY ai.Interval_Index",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          },
+          {
+            "name": "financial_year_param",
+            "dataType": "STRING",
+            "default": null
+          },
+          {
+            "name": "receipt_month_param",
+            "dataType": "STRING",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown_owner",
+      "displayName": "Unknown Owner Aggregates",
+      "config": {
+        "source": "SELECT SUM(CASE WHEN Owner IS NULL OR UPPER(TRIM(COALESCE(Owner, ''))) IN ('', 'UNKNOWN', 'UNKNOWN OWNER', 'N/A') THEN COALESCE(Amount, 0) ELSE 0 END) AS unknown_owner_amount, SUM(CASE WHEN Owner IS NULL OR UPPER(TRIM(COALESCE(Owner, ''))) IN ('', 'UNKNOWN', 'UNKNOWN OWNER', 'N/A') THEN 1 ELSE 0 END) AS unknown_owner_records, SUM(CASE WHEN Owner IS NULL THEN 1 ELSE 0 END) AS owner_null_count, SUM(CASE WHEN Owner IS NOT NULL AND UPPER(TRIM(Owner)) = '' THEN 1 ELSE 0 END) AS owner_blank_count, SUM(CASE WHEN UPPER(TRIM(COALESCE(Owner, ''))) IN ('UNKNOWN', 'UNKNOWN OWNER', 'N/A') THEN 1 ELSE 0 END) AS owner_unknown_label_count, SUM(CASE WHEN Owner IS NOT NULL AND UPPER(TRIM(Owner)) NOT IN ('', 'UNKNOWN', 'UNKNOWN OWNER', 'N/A') THEN 1 ELSE 0 END) AS owner_named_count\nFROM qld_unclaimed_money.silver.unclaimed_money_clean\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "qld_kpi",
+      "displayName": "Queensland Snapshot KPIs",
+      "config": {
+        "source": "SELECT state, total_amount, client_count\nFROM qld_unclaimed_money.gold.summary_by_state\nWHERE snapshot_date = COALESCE(`snapshot_date_param`, (SELECT MAX(snapshot_date) FROM qld_unclaimed_money.gold.summary_snapshot))\nAND state = 'QLD'",
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "displayName": "Count",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshot_date_param",
+            "dataType": "DATE",
+            "default": null
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "cd3c4cfb",
+      "displayName": "Executive Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_total_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(total_unclaimed_amount)",
+                      "expression": "MAX(`total_unclaimed_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_unclaimed_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "Total Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_client_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Client / Account Count"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Total Client / Account Count"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_record_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(record_count)",
+                      "expression": "MAX(`record_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Source Records"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(record_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Total Source Records"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_senders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(distinct_sender_count)",
+                      "expression": "MAX(`distinct_sender_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Distinct Senders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(distinct_sender_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Distinct Senders"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unknown_postcodes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(unknown_postcode_record_count)",
+                      "expression": "MAX(`unknown_postcode_record_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unknown Postcode Records"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_postcode_record_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Unknown Postcode Records"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_snapshot_date",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(snapshot_date)",
+                      "expression": "MAX(`snapshot_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Latest Snapshot Date"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(snapshot_date)",
+                  "format": {
+                    "date": "year-month-day",
+                    "type": "date"
+                  },
+                  "displayName": "Snapshot Date"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_interval",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "amount_interval",
+                  "fields": [
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`Interval_Index` > 0"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Client Distribution by Amount Interval"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Amount_Interval",
+                  "axis": {
+                    "title": "Amount Interval"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "0-1",
+                        "1-5",
+                        "5-10",
+                        "10-25",
+                        "25-50",
+                        "50-100",
+                        "100-250",
+                        "250-500",
+                        "500-1,000",
+                        "1,000-2,500",
+                        "2,500-5,000",
+                        "5,000-10,000",
+                        "10,000-25,000",
+                        "25,000-50,000",
+                        "50,000-100,000",
+                        ">100,000"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_yearly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "max(yearly_amount)",
+                      "expression": "MAX(`yearly_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Yearly Amount of Unclaimed Monies"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "financial_year",
+                  "axis": {
+                    "title": "Financial Year"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(yearly_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_cumulative",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "max(cumulative_amount)",
+                      "expression": "MAX(`cumulative_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Cumulative Unclaimed Monies in Financial Years"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "financial_year",
+                  "axis": {
+                    "title": "Financial Year"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(cumulative_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_sector_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sector",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount from Sender Groups"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sector",
+                  "axis": {
+                    "title": "Sector"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_sector_pie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sector",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Money by Sector Ratio"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sector",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "text_about",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "### Queensland Unclaimed Money Analytical Report",
+                    "",
+                    "This dashboard reports unclaimed monies lodged with the Queensland Government, built on the project's Gold analytical layer.",
+                    "",
+                    "- **Scope:** all KPIs and charts reflect the selected snapshot only — values are never summed across snapshots.",
+                    "- **Default view:** the latest available snapshot (currently **2026-11-26**); change it with the global **Snapshot Date** filter.",
+                    "- **Amounts:** AUD. Large values are shown compact (e.g. $314.8M); tables show full financial values.",
+                    "- **Financial years:** charts group monies by original receipt financial year, not the snapshot date.",
+                    "- **Amount intervals:** the original 16 interval categories, in defined order — never alphabetically."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 14,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(average_amount)",
+                      "expression": "MAX(`average_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(average_amount)",
+                  "format": {
+                    "abbreviation": "none",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "Average Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "geographical",
+      "displayName": "Geographical Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_unknown_records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "geo_quality",
+                  "fields": [
+                    {
+                      "name": "max(unknown_postcode_records)",
+                      "expression": "MAX(`unknown_postcode_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unknown Postcode Records"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_postcode_records)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Unknown Postcode Records"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unmatched_lga",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "geo_quality",
+                  "fields": [
+                    {
+                      "name": "max(unmatched_lga_records)",
+                      "expression": "MAX(`unmatched_lga_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Records Without LGA Mapping"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unmatched_lga_records)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Records Without LGA Mapping"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unmatched_sa2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "geo_quality",
+                  "fields": [
+                    {
+                      "name": "max(unmatched_sa2_records)",
+                      "expression": "MAX(`unmatched_sa2_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Records Without SA2 Mapping"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unmatched_sa2_records)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Records Without SA2 Mapping"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_no_population",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "geo_quality",
+                  "fields": [
+                    {
+                      "name": "max(no_population_records)",
+                      "expression": "MAX(`no_population_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Records Without Population Data"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(no_population_records)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Records Without Population Data"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "state",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount by Australian State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "state",
+                  "axis": {
+                    "title": "State"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_sa2_percapita",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sa2_top20",
+                  "fields": [
+                    {
+                      "name": "max(amount_per_capita)",
+                      "expression": "MAX(`amount_per_capita`)"
+                    },
+                    {
+                      "name": "sa2_name",
+                      "expression": "`sa2_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QLD Top 20 SA2 — Unclaimed Amount per Capita"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(amount_per_capita)",
+                  "format": {
+                    "abbreviation": "none",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sa2_name",
+                  "axis": {
+                    "title": "SA2 Region"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_lga",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "lga_agg",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "lga_name",
+                      "expression": "`lga_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount by Local Government Area"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "lga_name",
+                  "axis": {
+                    "title": "Local Government Area"
+                  },
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "text_geo_notes",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "### Geography Notes",
+                    "",
+                    "- **SA2 per-capita figures** use the ABS Estimated Resident Population held in the Gold layer (reference year shown in the table below); regions with zero or missing population are excluded from the ranking.",
+                    "",
+                    "- **Unknown postcodes** cannot be mapped to any region; they appear only in the data-quality indicators above and in the Sender & Sector analysis.",
+                    "",
+                    "- **LGA totals** are aggregated from postcode-level records. Populations are never summed across postcodes, so LGA rows show financial totals only.",
+                    "",
+                    "- The table below lists every mapped postcode with full financial values."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "table_postcode",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "postcode_geo",
+                  "fields": [
+                    {
+                      "name": "Postcode",
+                      "expression": "`Postcode`"
+                    },
+                    {
+                      "name": "au_state",
+                      "expression": "`au_state`"
+                    },
+                    {
+                      "name": "lga_name",
+                      "expression": "`lga_name`"
+                    },
+                    {
+                      "name": "sa2_name",
+                      "expression": "`sa2_name`"
+                    },
+                    {
+                      "name": "sa2_population",
+                      "expression": "`sa2_population`"
+                    },
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    },
+                    {
+                      "name": "max(record_count)",
+                      "expression": "MAX(`record_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Postcode & SA2 Breakdown"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Postcode"
+                  },
+                  {
+                    "fieldName": "au_state"
+                  },
+                  {
+                    "fieldName": "lga_name"
+                  },
+                  {
+                    "fieldName": "sa2_name"
+                  },
+                  {
+                    "fieldName": "sa2_population"
+                  },
+                  {
+                    "fieldName": "max(total_amount)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "AUD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "type": "number-currency"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(client_count)",
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(record_count)",
+                    "headerAlignment": "right"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "sender_sector",
+      "displayName": "Sender & Sector Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_other_senders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(other_sender_count)",
+                      "expression": "MAX(`other_sender_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Other Senders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(other_sender_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Other Senders"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unknown_senders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(unknown_postcode_sender_count)",
+                      "expression": "MAX(`unknown_postcode_sender_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Senders with Unknown Postcodes"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_postcode_sender_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Senders with Unknown Postcodes"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unknown_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "fields": [
+                    {
+                      "name": "max(unknown_postcode_client_count)",
+                      "expression": "MAX(`unknown_postcode_client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Clients with Unknown Postcodes"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_postcode_client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Clients with Unknown Postcodes"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_top_senders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sender_top30",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "sender_name",
+                      "expression": "`sender_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 30 Senders in the 'Others' Sector"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sender_name",
+                  "axis": {
+                    "title": "Sender"
+                  },
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_sector_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sector",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    },
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Client Distribution by Sector"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sector",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "table_unknown_senders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sender_unknown",
+                  "fields": [
+                    {
+                      "name": "sender_name",
+                      "expression": "`sender_name`"
+                    },
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "max(unknown_postcode_client_count)",
+                      "expression": "MAX(`unknown_postcode_client_count`)"
+                    },
+                    {
+                      "name": "max(unknown_postcode_record_count)",
+                      "expression": "MAX(`unknown_postcode_record_count`)"
+                    },
+                    {
+                      "name": "max(unknown_postcode_amount)",
+                      "expression": "MAX(`unknown_postcode_amount`)"
+                    },
+                    {
+                      "name": "max(unknown_postcode_percentage)",
+                      "expression": "MAX(`unknown_postcode_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Senders with Unknown Postcode Records"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "sender_name"
+                  },
+                  {
+                    "fieldName": "sector"
+                  },
+                  {
+                    "fieldName": "max(unknown_postcode_client_count)",
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(unknown_postcode_record_count)",
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(unknown_postcode_amount)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "AUD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "type": "number-currency"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(unknown_postcode_percentage)",
+                    "format": {
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain",
+                      "abbreviation": "none"
+                    },
+                    "headerAlignment": "right"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "historical",
+      "displayName": "Historical Snapshots",
+      "layout": [
+        {
+          "widget": {
+            "name": "line_snapshot_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "snapshot_history",
+                  "fields": [
+                    {
+                      "name": "snapshot_date",
+                      "expression": "`snapshot_date`"
+                    },
+                    {
+                      "name": "max(total_unclaimed_amount)",
+                      "expression": "MAX(`total_unclaimed_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Unclaimed Amount by Snapshot"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "snapshot_date",
+                  "axis": {
+                    "title": "Snapshot Date"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(total_unclaimed_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "line_snapshot_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "snapshot_history",
+                  "fields": [
+                    {
+                      "name": "snapshot_date",
+                      "expression": "`snapshot_date`"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Client / Account Count by Snapshot"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "snapshot_date",
+                  "axis": {
+                    "title": "Snapshot Date"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "table_comparison",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "snapshot_history",
+                  "fields": [
+                    {
+                      "name": "snapshot_date",
+                      "expression": "`snapshot_date`"
+                    },
+                    {
+                      "name": "previous_snapshot_date",
+                      "expression": "`previous_snapshot_date`"
+                    },
+                    {
+                      "name": "max(total_unclaimed_amount)",
+                      "expression": "MAX(`total_unclaimed_amount`)"
+                    },
+                    {
+                      "name": "max(previous_total_amount)",
+                      "expression": "MAX(`previous_total_amount`)"
+                    },
+                    {
+                      "name": "max(amount_change)",
+                      "expression": "MAX(`amount_change`)"
+                    },
+                    {
+                      "name": "max(amount_change_percentage)",
+                      "expression": "MAX(`amount_change_percentage`)"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    },
+                    {
+                      "name": "max(previous_client_count)",
+                      "expression": "MAX(`previous_client_count`)"
+                    },
+                    {
+                      "name": "max(client_count_change)",
+                      "expression": "MAX(`client_count_change`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Comparison (vs Previous Snapshot)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "snapshot_date"
+                  },
+                  {
+                    "fieldName": "previous_snapshot_date",
+                    "format": {
+                      "mappings": [
+                        {
+                          "alias": "N/A",
+                          "value": null
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  },
+                  {
+                    "fieldName": "max(total_unclaimed_amount)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "AUD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "type": "number-currency"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(previous_total_amount)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "AUD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "type": "number-currency"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(amount_change)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "AUD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "negativeSign": "accounting",
+                      "type": "number-currency"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(amount_change_percentage)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "negativeSign": "accounting",
+                      "type": "number-plain"
+                    },
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(client_count)",
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(previous_client_count)",
+                    "headerAlignment": "right"
+                  },
+                  {
+                    "fieldName": "max(client_count_change)",
+                    "format": {
+                      "abbreviation": "none",
+                      "negativeSign": "accounting",
+                      "type": "number-plain"
+                    },
+                    "headerAlignment": "right"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_sector_history",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sector_history",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "snapshot_date",
+                      "expression": "`snapshot_date`"
+                    },
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount by Sector Across Snapshots"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "snapshot_date",
+                  "axis": {
+                    "title": "Snapshot Date"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sector",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "line_finyear_history",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "finyear_history",
+                  "fields": [
+                    {
+                      "name": "max(snapshot_date)",
+                      "expression": "MAX(`snapshot_date`)"
+                    },
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "max(yearly_amount)",
+                      "expression": "MAX(`yearly_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Yearly Unclaimed Amount Across Snapshots"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "financial_year",
+                  "axis": {
+                    "title": "Financial Year"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(yearly_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "max(snapshot_date)",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot_date",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbb3e182f908d07aa741fcf48_snapshot_date_param",
+                "query": {
+                  "datasetName": "exec_kpi",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba801f30a1ffc2258731b996_snapshot_date_param",
+                "query": {
+                  "datasetName": "amount_interval",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_snapshot_date_param",
+                "query": {
+                  "datasetName": "finyear",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbb9de12ab8f156a0fc2a11ff6_snapshot_date_param",
+                "query": {
+                  "datasetName": "sector",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba251eb3b9c70d4a61a1f7b4_snapshot_date_param",
+                "query": {
+                  "datasetName": "state",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbbc112a098d7145f988a59be_snapshot_date_param",
+                "query": {
+                  "datasetName": "sa2_top20",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_snapshot_date_param",
+                "query": {
+                  "datasetName": "postcode_geo",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc6eb18198eefff531ec8ac4b_snapshot_date_param",
+                "query": {
+                  "datasetName": "lga_agg",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc83811249ec89cf9e718e670_snapshot_date_param",
+                "query": {
+                  "datasetName": "geo_quality",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_snapshot_date_param",
+                "query": {
+                  "datasetName": "sender_top30",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_snapshot_date_param",
+                "query": {
+                  "datasetName": "sender_unknown",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbb3e182f908d07aa741fcf48_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba801f30a1ffc2258731b996_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbb9de12ab8f156a0fc2a11ff6_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba251eb3b9c70d4a61a1f7b4_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbbc112a098d7145f988a59be_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc6eb18198eefff531ec8ac4b_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc83811249ec89cf9e718e670_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_state",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba251eb3b9c70d4a61a1f7b4_state",
+                "query": {
+                  "datasetName": "state",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "state_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_state",
+                "query": {
+                  "datasetName": "postcode_geo",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "state_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "State"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "state",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba251eb3b9c70d4a61a1f7b4_state"
+                  },
+                  {
+                    "fieldName": "state",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_state"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_sector",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbb9de12ab8f156a0fc2a11ff6_sector",
+                "query": {
+                  "datasetName": "sector",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "sector_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_sector",
+                "query": {
+                  "datasetName": "sender_top30",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "sector_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_sector",
+                "query": {
+                  "datasetName": "sender_unknown",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "sector_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Sector"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sector",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbb9de12ab8f156a0fc2a11ff6_sector"
+                  },
+                  {
+                    "fieldName": "sector",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_sector"
+                  },
+                  {
+                    "fieldName": "sector",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_sector"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_sender",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_sender_name",
+                "query": {
+                  "datasetName": "sender_top30",
+                  "fields": [
+                    {
+                      "name": "sender_name",
+                      "expression": "`sender_name`"
+                    },
+                    {
+                      "name": "sender_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_sender_name",
+                "query": {
+                  "datasetName": "sender_unknown",
+                  "fields": [
+                    {
+                      "name": "sender_name",
+                      "expression": "`sender_name`"
+                    },
+                    {
+                      "name": "sender_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Sender"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sender_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc7bb1f95b911d2248e4fe72a_sender_name"
+                  },
+                  {
+                    "fieldName": "sender_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc727168dbaac08844dcdca47_sender_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_lga",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc6eb18198eefff531ec8ac4b_lga_name",
+                "query": {
+                  "datasetName": "lga_agg",
+                  "fields": [
+                    {
+                      "name": "lga_name",
+                      "expression": "`lga_name`"
+                    },
+                    {
+                      "name": "lga_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_lga_name",
+                "query": {
+                  "datasetName": "postcode_geo",
+                  "fields": [
+                    {
+                      "name": "lga_name",
+                      "expression": "`lga_name`"
+                    },
+                    {
+                      "name": "lga_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Local Government Area"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "lga_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbc6eb18198eefff531ec8ac4b_lga_name"
+                  },
+                  {
+                    "fieldName": "lga_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_lga_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_sa2",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_sa2_name",
+                "query": {
+                  "datasetName": "postcode_geo",
+                  "fields": [
+                    {
+                      "name": "sa2_name",
+                      "expression": "`sa2_name`"
+                    },
+                    {
+                      "name": "sa2_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "SA2 Region"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sa2_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbafe1a71ba8f7a0c4333383a_sa2_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_interval",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba801f30a1ffc2258731b996_Amount_Interval",
+                "query": {
+                  "datasetName": "amount_interval",
+                  "fields": [
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    },
+                    {
+                      "name": "Amount_Interval_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Amount Interval"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Amount_Interval",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbba801f30a1ffc2258731b996_Amount_Interval"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_finyear",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "financial_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Financial Year"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "financial_year",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "interval_analysis",
+      "displayName": "Amount & Percentage by Interval",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_snapshot_date_param",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_fy",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "financial_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_financial_year_param",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "parameters": [
+                    {
+                      "name": "financial_year_param",
+                      "keyword": "financial_year_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Receipt Financial Year"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "financial_year",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year"
+                  },
+                  {
+                    "parameterName": "financial_year_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_financial_year_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_month",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0631361fdab12cf3d8c2beec74_month_name",
+                "query": {
+                  "datasetName": "receipt_months",
+                  "fields": [
+                    {
+                      "name": "month_name",
+                      "expression": "`month_name`"
+                    },
+                    {
+                      "name": "month_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_receipt_month_param",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "parameters": [
+                    {
+                      "name": "receipt_month_param",
+                      "keyword": "receipt_month_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Receipt Month"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "month_name",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0631361fdab12cf3d8c2beec74_month_name"
+                  },
+                  {
+                    "parameterName": "receipt_month_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_receipt_month_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_interval",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_Amount_Interval",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "fields": [
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    },
+                    {
+                      "name": "Amount_Interval_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Amount Interval"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Amount_Interval",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06351d1db7a86ce2e0dfb62efc_Amount_Interval"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_interval_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "fields": [
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Client Distribution by Amount Interval"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Amount_Interval",
+                  "axis": {
+                    "title": "Amount Interval"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "0-1",
+                        "1-5",
+                        "5-10",
+                        "10-25",
+                        "25-50",
+                        "50-100",
+                        "100-250",
+                        "250-500",
+                        "500-1,000",
+                        "1,000-2,500",
+                        "2,500-5,000",
+                        "5,000-10,000",
+                        "10,000-25,000",
+                        "25,000-50,000",
+                        "50,000-100,000",
+                        ">100,000"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Amount_Interval",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "donut_interval_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "interval_drill",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount Share by Interval"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Amount_Interval",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "sa2_monthly",
+      "displayName": "Top 8 QLD SA2 Monthly Per Capita",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06326c1c6cb1226338831ee940_snapshot_date_param",
+                "query": {
+                  "datasetName": "sa2_monthly",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06326c1c6cb1226338831ee940_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_fy",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "financial_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06326c1c6cb1226338831ee940_financial_year_param",
+                "query": {
+                  "datasetName": "sa2_monthly",
+                  "parameters": [
+                    {
+                      "name": "financial_year_param",
+                      "keyword": "financial_year_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Financial Year"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "financial_year",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year"
+                  },
+                  {
+                    "parameterName": "financial_year_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06326c1c6cb1226338831ee940_financial_year_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "line_sa2_monthly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sa2_monthly",
+                  "fields": [
+                    {
+                      "name": "sa2_name",
+                      "expression": "`sa2_name`"
+                    },
+                    {
+                      "name": "fy_month_label",
+                      "expression": "`fy_month_label`"
+                    },
+                    {
+                      "name": "max(amount_per_capita)",
+                      "expression": "MAX(`amount_per_capita`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Unclaimed Amount per Capita — Top 8 QLD SA2"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "fy_month_label",
+                  "axis": {
+                    "title": "Month of Financial Year (Jul → Jun)"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Jul",
+                        "Aug",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dec",
+                        "Jan",
+                        "Feb",
+                        "Mar",
+                        "Apr",
+                        "May",
+                        "Jun"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(amount_per_capita)",
+                  "axis": {
+                    "title": "AUD per Resident"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sa2_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 9,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "text_methodology",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "### Methodology",
+                    "",
+                    "- Regions are **ranked dynamically** for the selected financial year by total unclaimed amount ÷ SA2 population; the top 8 are shown.",
+                    "",
+                    "- **Population** is the ABS 2023 Estimated Resident Population, used once per region — never summed across postcodes.",
+                    "",
+                    "- Months run **Jul → Jun** in financial-year order; completed months within the FY are zero-filled when no monies were lodged.",
+                    "",
+                    "- The default FY is the **latest completed** financial year relative to the selected snapshot (currently 2025-2026)."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "qut_overview",
+      "displayName": "QUT Unclaimed Money Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06342f16f1bd39d10fe833bf9f_snapshot_date_param",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea063383181fbeade5397709e7f7_snapshot_date_param",
+                "query": {
+                  "datasetName": "qut_interval",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_snapshot_date_param",
+                "query": {
+                  "datasetName": "qut_finyear",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06342f16f1bd39d10fe833bf9f_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea063383181fbeade5397709e7f7_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qut_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Total Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "QUT Total Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qut_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Total Client / Account Count"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "QUT Total Client / Account Count"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_qut_interval",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_interval",
+                  "fields": [
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    },
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Client Distribution by Amount Interval"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Amount_Interval",
+                  "axis": {
+                    "title": "Amount Interval"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "0-1",
+                        "1-5",
+                        "5-10",
+                        "10-25",
+                        "25-50",
+                        "50-100",
+                        "100-250",
+                        "250-500",
+                        "500-1,000",
+                        "1,000-2,500",
+                        "2,500-5,000",
+                        "5,000-10,000",
+                        "10,000-25,000",
+                        "25,000-50,000",
+                        "50,000-100,000",
+                        ">100,000"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Amount_Interval",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "donut_qut_interval",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_interval",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "Amount_Interval",
+                      "expression": "`Amount_Interval`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Amount Share by Interval"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Amount_Interval",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_qut_cumulative",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "max(qut_cumulative_amount)",
+                      "expression": "MAX(`qut_cumulative_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Cumulative Unclaimed Amount by Financial Year"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "financial_year",
+                  "axis": {
+                    "title": "Financial Year"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(qut_cumulative_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "qut_yearly",
+      "displayName": "QUT Yearly Financial Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_snapshot_date_param",
+                "query": {
+                  "datasetName": "qut_finyear",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06342f16f1bd39d10fe833bf9f_snapshot_date_param",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06342f16f1bd39d10fe833bf9f_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_fy",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_financial_year",
+                "query": {
+                  "datasetName": "qut_finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "financial_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Financial Year"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "financial_year",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06347b1842bec06e18f2735bd6_financial_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qut_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Total Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "QUT Total Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qut_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_kpi",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Total Client / Account Count"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "QUT Total Client / Account Count"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "line_qut_yearly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qut_finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "max(qut_yearly_amount)",
+                      "expression": "MAX(`qut_yearly_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "QUT Yearly Unclaimed Amount by Financial Year"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "financial_year",
+                  "axis": {
+                    "title": "Financial Year"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(qut_yearly_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "state_report",
+      "displayName": "State Unclaimed Money Report",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_snapshot",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0635c112ffa3dabfb903b400ad_snapshot_date_param",
+                "query": {
+                  "datasetName": "qld_kpi",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06356a1cbe98409f06c5c48c77_snapshot_date_param",
+                "query": {
+                  "datasetName": "unknown_owner",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_snapshot_date_param",
+                "query": {
+                  "datasetName": "state_fy",
+                  "parameters": [
+                    {
+                      "name": "snapshot_date_param",
+                      "keyword": "snapshot_date_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot Date"
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0635c112ffa3dabfb903b400ad_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea06356a1cbe98409f06c5c48c77_snapshot_date_param"
+                  },
+                  {
+                    "parameterName": "snapshot_date_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_snapshot_date_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_state",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_state",
+                "query": {
+                  "datasetName": "state_fy",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "state_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "State"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "state",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_state"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_fy",
+            "queries": [
+              {
+                "name": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year",
+                "query": {
+                  "datasetName": "finyear",
+                  "fields": [
+                    {
+                      "name": "financial_year",
+                      "expression": "`financial_year`"
+                    },
+                    {
+                      "name": "financial_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_financial_year_param",
+                "query": {
+                  "datasetName": "state_fy",
+                  "parameters": [
+                    {
+                      "name": "financial_year_param",
+                      "keyword": "financial_year_param"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Financial Year"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "financial_year",
+                    "queryName": "dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1e9fbbac11fdb8d3e3f26279dcf5b_financial_year"
+                  },
+                  {
+                    "parameterName": "financial_year_param",
+                    "queryName": "parameter_dashboards/01f1e9fb1e40151e8208392ebbb2b9d8/datasets/01f1ea0634cd17eeac9c23a33ca8344e_financial_year_param"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qld_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qld_kpi",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Queensland Total Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "Queensland Total Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_qld_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "qld_kpi",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Queensland Total Client / Account Count"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Queensland Total Client / Account Count"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unknown_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "unknown_owner",
+                  "fields": [
+                    {
+                      "name": "max(unknown_owner_amount)",
+                      "expression": "MAX(`unknown_owner_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unknown Owner Unclaimed Amount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_owner_amount)",
+                  "format": {
+                    "abbreviation": "none",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-currency"
+                  },
+                  "displayName": "Unknown Owner Unclaimed Amount"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_unknown_records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "unknown_owner",
+                  "fields": [
+                    {
+                      "name": "max(unknown_owner_records)",
+                      "expression": "MAX(`unknown_owner_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unknown Owner Records"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unknown_owner_records)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "displayName": "Unknown Owner Records"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "chart_state_clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "state_fy",
+                  "fields": [
+                    {
+                      "name": "max(client_count)",
+                      "expression": "MAX(`client_count`)"
+                    },
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Clients by Australian State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(client_count)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "state",
+                  "axis": {
+                    "title": "State"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "donut_state_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "state_fy",
+                  "fields": [
+                    {
+                      "name": "max(total_amount)",
+                      "expression": "MAX(`total_amount`)"
+                    },
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unclaimed Amount by State"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "max(total_amount)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "AUD",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "text_notes",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "### State Report Notes",
+                    "",
+                    "- **Unknown Owner** (Silver-source aggregate, no names or account identifiers are exposed): records where `Owner` is NULL, blank, or labelled Unknown / Unknown Owner / N/A. In the current snapshot this is 699 records, all carrying the literal label \"Unknown\".",
+                    "",
+                    "- **QLD KPI cards** are fixed to Queensland and never change with the State or Financial Year filters.",
+                    "",
+                    "- The **Financial Year filter** restricts the two state charts to monies originally received in the selected FY (unset = all years). The **Unknown** category (records with unmappable postcodes) is kept visible in both charts."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF"
+      },
+      "widgetBorderColor": {
+        "light": "#EDEFF2"
+      },
+      "selectionColor": {
+        "light": "#E8752A"
+      },
+      "visualizationColors": [
+        "#E8752A",
+        "#2375A8",
+        "#F2B266",
+        "#52A870",
+        "#7A6FB8",
+        "#C85070",
+        "#C89930",
+        "#15AFDD"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "widgetPadding": 8,
+      "widgetCornerRadius": 8,
+      "widgetShadow": 10,
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter",
+          "fontColor": {
+            "light": "#1F272D"
+          }
+        },
+        "widgetTitle": {
+          "fontWeight": 700
+        },
+        "fieldTitle": {
+          "fontWeight": 600
+        }
+      },
+      "gridLineColor": {
+        "light": "#E6E9ED"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
